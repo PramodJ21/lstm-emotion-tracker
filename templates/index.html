@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story &amp; Stitch</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/reader.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="/" aria-label="Story and Stitch home"><span class="spool" aria-hidden="true"></span>Story <i>&amp;</i> Stitch</a>
+      <button type="button" class="button outline" id="open-story">Change story <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="story-heading">
+      <h1 id="story-title">{{ demo_title }}</h1>
+    </div>
+    <div class="spread">
+      <section class="reading-pane" aria-label="Story and playback controls">
+        <div class="reading-header">
+          <span>Story</span>
+          <span id="position">Loading…</span>
+        </div>
+        <div id="story" tabindex="0" aria-label="Story text"></div>
+        <div class="transport">
+          <div class="buttons">
+            <button type="button" class="button primary" id="play" disabled><span aria-hidden="true">▶</span> Play</button>
+            <button type="button" class="button outline" id="pause" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+            <button type="button" class="button outline" id="step" disabled>Step <span aria-hidden="true">→</span></button>
+            <button type="button" class="button outline" id="restart" disabled><span aria-hidden="true">↶</span> Restart</button>
+          </div>
+          <label class="speed" for="speed">Speed
+            <select id="speed">
+              <option value="1500">0.5×</option>
+              <option value="750" selected>1×</option>
+              <option value="500">1.5×</option>
+              <option value="375">2×</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <figure class="companion">
+        <div class="portrait">
+          <img src="/static/rag-doll.webp" alt="Cloth rag doll with yarn braids and a stitched face" width="1000" height="1000">
+          <canvas id="features" width="800" height="800" aria-hidden="true"></canvas>
+        </div>
+        <figcaption>
+          Current mood
+          <span class="mood" id="mood" data-mood="neutral" role="status">Neutral</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="reader-error" id="reader-error" role="alert" hidden></p>
+    <footer>Live estimates from an LSTM trained on sentence-level emotion labels.</footer>
+  </main>
+
+  <dialog id="story-dialog" aria-labelledby="dialog-title">
+    <form id="story-form">
+      <div class="dialog-heading">
+        <h2 id="dialog-title">Change story</h2>
+        <button type="button" class="button outline" id="close-story">Close</button>
+      </div>
+      <label for="story-input">Paste your story</label>
+      <textarea id="story-input" rows="8" placeholder="Once upon a time…"></textarea>
+      <label for="story-file">Or upload a UTF-8 .txt file</label>
+      <input id="story-file" type="file" accept=".txt,text/plain">
+      <p class="reader-error" id="dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button outline" id="load-demo" data-title="{{ demo_title }}">Load sample</button>
+        <button type="submit" class="button primary" id="load-story">Load story</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
