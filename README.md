@@ -6,16 +6,18 @@ The reader supports six expressions: neutral, joy, sadness, fear, surprise, and 
 
 ## Run the reader
 
-Use Python 3.11 or newer. The repository includes trained checkpoints.
+Use Git and Python 3.11 or newer. Clone the repository and run the reader with the included mood checkpoint.
 
 ```sh
+git clone https://github.com/PramodJ21/lstm-emotion-tracker.git
+cd lstm-emotion-tracker
 python -m venv .venv
 .venv/bin/python -m pip install 'Flask>=3.1,<4'
 .venv/bin/python -m pip install 'torch>=2.10,<3' --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python app.py --checkpoint model.mood.pt
 ```
 
-Open [the local reader](http://127.0.0.1:5000). The built-in story, *Mira and the Lost Lantern*, starts paused. **Play** advances the highlight automatically, **Step** advances one group, and **Restart** resets playback and the doll's expression. **Change story** opens the text and file inputs. The app terminal prints each group's text and all six raw scores.
+Keep the terminal running and open [the local reader](http://127.0.0.1:5000). The built-in story, *Mira and the Lost Lantern*, starts paused. **Play** advances the highlight automatically, **Step** advances one group, and **Restart** resets playback and the doll's expression. **Change story** opens the text and file inputs. The app terminal prints each group's text and all six raw scores.
 
 | Checkpoint | Training target |
 | --- | --- |
